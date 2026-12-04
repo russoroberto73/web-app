@@ -2,7 +2,16 @@ import { Use } from './stores/CostruisciTabella.module'
 import { ref, computed } from 'vue'
 const TestModificaElimina = ref('')
 const ArrayIdEliminazione = ref<string[]>([])
-export function mymixin(props: any) {
+/*type PiniaProps = {
+  Elimina: (id: string | undefined) => Promise<unknown>
+  Aggiungi: (data: Record<string, unknown>) => Promise<unknown>
+  Aggiorna: (data: Record<string, unknown>) => Promise<unknown>
+  getElenco: Record<string, unknown>[]
+}
+*/
+export function mymixin(
+  props: any
+) {
   const IdAggiungiModificaElimina = ref('')
   const Obj = ref()
   const ConvertiDataInglese = (Data: string) => {
@@ -16,15 +25,17 @@ export function mymixin(props: any) {
     return tmp
   }
   const Intestazione = computed(() => {
-    let tmp: object[] = []
+    const tmp: object[] = []
 
-    Object.keys(props.items).forEach((item) => {
+    const items = props.getElenco as Record<string, { Etichetta?: string }>[]
+    Object.entries(items).forEach(([item, row]) => {
       if (parseInt(item) === 0) {
-        Object.keys(props.items[item]).forEach((iteminterno, index) => {
+        if (!row) return
+        Object.keys(row).forEach((iteminterno, index) => {
           if (TestModificaElimina.value === 'E' && index === 1) {
             tmp.push({ Campo: 'Eliminazione', Etichetta: 'Eliminazione' })
           }
-          const Etichetta = props.items[item][iteminterno].Etichetta
+          const Etichetta = row[iteminterno]?.Etichetta
           tmp.push({ Campo: iteminterno, Etichetta: Etichetta ? Etichetta : iteminterno })
         })
       }
@@ -56,16 +67,20 @@ export function mymixin(props: any) {
   }
 
   const BTNAzione = (param: { Tipo: string; Id: string | undefined }) => {
-    let ObjTrovato: any
-    let NuovoObj: { [key: string]: any } = {}
+    let ObjTrovato: Record<string, { Visibile: string; Value: string }>
+    const NuovoObj: { [key: string]: string } = {}
     if (param.Id && param.Id.length > 1) {
-      ObjTrovato = props.items.find((item: { Id: { Value: string } }) => item.Id.Value === param.Id)
+      ObjTrovato = (props.getElenco as Record<string, { Visibile: string; Value: string }>[]).find(
+        (item) => item.Id?.Value === param.Id,
+      )!
       //console.log('objtrovato', ObjTrovato)
       Object.keys(ObjTrovato).forEach((item) => {
-        if (ObjTrovato[item].Visibile === 'hidden' && ObjTrovato[item].Value === '') {
+        const valore = ObjTrovato[item]
+        if (valore === undefined) return
+        if (valore.Visibile === 'hidden' && valore.Value === '') {
           NuovoObj[item] = '#'
         } else {
-          NuovoObj[item] = ObjTrovato[item].Value
+          NuovoObj[item] = valore.Value
         }
       })
       if (param.Tipo != 'Salva') {
@@ -75,10 +90,12 @@ export function mymixin(props: any) {
     }
     if (param.Tipo === 'AbilitaAggiungi') {
       //console.log('abilitaaggiungi')
-      const OggettoKeyValue: { [key: string]: any } = {}
-      Object.keys(props.ProssimoElemento)
+      const OggettoKeyValue: { [key: string]: string } = {}
+      const ProssimoElemento = props.ProssimoElemento as Record<string, { Prossimo: string }>
+      Object.keys(ProssimoElemento)
         .map((item) => {
-          return { [item]: props.ProssimoElemento[item].Prossimo }
+          const elemento = ProssimoElemento[item]
+          return elemento ? { [item]: elemento.Prossimo } : {}
         })
         .forEach((item) => {
           Object.assign(OggettoKeyValue, item)
@@ -145,11 +162,11 @@ export function mymixin(props: any) {
     //console.log('BTNAzione', param, TestModificaElimina.value, IdAggiungiModificaElimina.value)
   }
 
-  const AggiungiRecord = (obj: any, index: number) => {
-    let abc: { [x: string]: any } = {}
+  const AggiungiRecord = (obj: Record<string, { Value: string }>, index: number) => {
+    const abc: { [x: string]: unknown } = {}
     console.log('aggiungi record', obj, index)
     Object.keys(obj).forEach((item) => {
-      abc[item] = obj[item].Value
+      abc[item] = obj[item]?.Value
     })
 
     if (Use().IdCategoriaNuovoMovimento[index]) {
@@ -158,43 +175,60 @@ export function mymixin(props: any) {
     console.log('aggiungi', abc)
     props.pinia.Aggiungi(abc).then(() => AzzeraAzione())
   }
-  const VerificaEsiste = (objdainserire: any) => {
+  const VerificaEsiste = (
+    objdainserire: Record<
+      string,
+      { Array?: boolean; ControllaIntervallo?: number; Type?: string; Value?: string | number }
+    >,
+  ) => {
     let Esiste = false
     let CampoDaEscludere = ''
     Object.keys(objdainserire).forEach((item) => {
-      if (objdainserire[item].Array) {
+      if (objdainserire[item]?.Array) {
         CampoDaEscludere = item
       }
     })
     let etichetta = ''
-    let DataIniziale: any = 0
-    let DataFinale: any = 0
-    let Range: any = []
+    let DataIniziale: Date | number = 0
+    let DataFinale: Date | number = 0
+    let Range: Array<Record<string, unknown>> = []
     Object.keys(objdainserire).forEach((item) => {
-      if (objdainserire[item].ControllaIntervallo) {
+      if (objdainserire[item]?.ControllaIntervallo) {
         if (objdainserire[item].Type === 'date') {
-          etichetta = item
-          const DataMovimentoDaVerificare = new Date(objdainserire[item].Value)
-          DataIniziale = new Date(DataMovimentoDaVerificare)
-          DataIniziale.setDate(DataIniziale.getDate() - objdainserire[item].ControllaIntervallo)
-          DataFinale = new Date(DataMovimentoDaVerificare)
-          DataFinale.setDate(DataFinale.getDate() + objdainserire[item].ControllaIntervallo)
+          const value = objdainserire[item].Value
+          if (value !== undefined) {
+            etichetta = item
+            const DataMovimentoDaVerificare = new Date(value)
+            DataIniziale = new Date(DataMovimentoDaVerificare)
+            DataIniziale.setDate(DataIniziale.getDate() - objdainserire[item].ControllaIntervallo)
+            DataFinale = new Date(DataMovimentoDaVerificare)
+            DataFinale.setDate(DataFinale.getDate() + objdainserire[item].ControllaIntervallo)
+          }
         }
-        Range = props.pinia.getElenco.filter((itemp: any) => {
+        Range = props.pinia.getElenco.filter((itemp: { [key: string]: unknown }) => {
           const Data = new Date(Data_ggmmaaaa_aaaammgg(itemp[etichetta])).getTime()
-          if (Data > DataIniziale && Data < DataFinale) {
+          if (Data > Number(DataIniziale) && Data < Number(DataFinale)) {
             return true
           }
         })
       }
     })
-    Range.forEach((element: any) => {
-      let trovato: boolean[] = []
+    const Data_ggmmaaaa_aaaammgg = (data: unknown) => {
+      if (typeof data === 'string') {
+        const parts = data.split('-')
+        if (parts.length === 3) {
+          return `${parts[2]}-${parts[1]}-${parts[0]}`
+        }
+      }
+      return ''
+    }
+    Range.forEach((element) => {
+      const trovato: boolean[] = []
       let n = 0
       Object.keys(objdainserire).forEach((item) => {
         if (item != 'Id' && item != etichetta && item != CampoDaEscludere) {
           n++
-          if (element[item] === objdainserire[item].Value) {
+          if (element[item] === objdainserire[item]?.Value) {
             trovato.push(true)
           } else {
             trovato.push(false)
@@ -219,12 +253,12 @@ export function mymixin(props: any) {
     TestModificaElimina.value = 'M'
   }
   const ClassRiga = computed(() => {
-    return (item: any) => {
+    return (item: unknown) => {
       return IdAggiungiModificaElimina.value === item
         ? TestModificaElimina.value === 'E'
           ? 'FaseDiElimina'
           : 'FaseDiModifica'
-        : ArrayIdEliminazione.value.includes(item)
+        : typeof item === 'string' && ArrayIdEliminazione.value.includes(item)
           ? 'FaseDiElimina'
           : ''
     }
@@ -232,27 +266,35 @@ export function mymixin(props: any) {
 
   const ValidareCampi = computed(() => {
     let tmp = false
-    let buffer: string[] = []
-    Object.keys(props['items'][0]).forEach((item) => {
-      if (props['items'][0][item].Valido) {
+    const buffer: string[] = []
+    const campi =
+      (
+        props['items'] as Record<
+          string,
+          { Valido?: boolean; Type?: string; Controlla2Campi?: boolean }
+        >[]
+      )[0] ?? {}
+    Object.keys(campi).forEach((item) => {
+      const campo = campi[item]
+      if (campo?.Valido) {
         if (!Use().ObjStore[item] || Use().ObjStore[item] === '') {
           tmp = true
         }
-        if (props['items'][0][item].Type === 'select') {
+        if (campo.Type === 'select') {
           if (Use().ObjStore[item] === 'Tabella vuota') {
             tmp = true
           }
         }
       }
-      if (props['items'][0][item].Controlla2Campi) {
+      if (campo?.Controlla2Campi) {
         buffer.push(Use().ObjStore[item] ? Use().ObjStore[item] : '0')
       }
     })
     if (buffer.length > 0) {
       if (!tmp) {
         if (
-          (parseInt(buffer[0]) === 0 && parseInt(buffer[1]) != 0) ||
-          (parseInt(buffer[0]) != 0 && parseInt(buffer[1]) === 0)
+          (parseInt(buffer[0] ?? '') === 0 && parseInt(buffer[1] ?? '') != 0) ||
+          (parseInt(buffer[0] ?? '') != 0 && parseInt(buffer[1] ?? '') === 0)
         ) {
         } else {
           tmp = true
@@ -262,15 +304,15 @@ export function mymixin(props: any) {
     return tmp
   })
 
-  const AbilitaCampo = (item: any, n: number) => {
-    if (Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]] === '#') {
-      Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]] = ''
+  const AbilitaCampo = (item: unknown, n: number) => {
+    if (Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!] === '#') {
+      Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!] = ''
     } /*else {
       Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]] = ''
     } */
   }
   const VerificaEliminazione = computed(() => {
-    return (Id: any) => {
+    return (Id: string) => {
       let tmp = false
       if (props.piniaverifica) {
         tmp = props.piniaverifica.getVerifica(Id)
@@ -279,34 +321,27 @@ export function mymixin(props: any) {
     }
   })
 
-  const AssegnaValoreCombo = (event: any, nonso: any, index: any = '') => {
+  const AssegnaValoreCombo = (event: Event, nonso: unknown, index: number = 0) => {
     console.log(index)
-    Use().IdCategoriaNuovoMovimento[index] = event.target.value
+    Use().IdCategoriaNuovoMovimento[index] = (event.target as HTMLSelectElement).value
   }
 
-  const IdComboNome = (obj: any) => {
-    let elemento
-    if (obj.Array) {
-      elemento = obj.Array.find((item: any) => {
-        if (item.value === obj.Value) {
-          return item
-        }
-      })
-    }
+  const IdComboNome = (obj: { Array?: { value: unknown; text: string }[]; Value?: unknown }) => {
+    const elemento = obj.Array?.find((item) => item.value === obj.Value)
     return elemento ? elemento.text : ''
   }
 
-  const ControllaCampoSoloInserimento = (item: any) => {
-    return !item[Object.keys(item)[6]].Value
+  const ControllaCampoSoloInserimento = (item: Record<string, { Value?: unknown }>) => {
+    return !item[Object.keys(item)[6]!]?.Value
   }
 
-  const CheckFiltro = (Intestazione: any) => {
-    let tmp: any[] = []
+  const CheckFiltro = (Intestazione: Record<string, { Filtro?: boolean; Etichetta?: string }>) => {
+    const tmp: string[] = []
     if (Intestazione) {
       Object.keys(Intestazione).forEach((item) => {
-        if (Intestazione[item].Filtro) {
-          if (Intestazione[item].Etichetta) {
-            tmp.push(Intestazione[item].Etichetta)
+        if (Intestazione[item]!.Filtro) {
+          if (Intestazione[item]!.Etichetta) {
+            tmp.push(Intestazione[item]!.Etichetta)
           } else {
             tmp.push(item)
           }
@@ -315,20 +350,32 @@ export function mymixin(props: any) {
     }
     return tmp
   }
-  const Filtro = ref<any[]>([])
-  const BoolFiltro = (item: any, boolf: any[], pross: any) => {
+  const Filtro = ref<{ Nome: string; Valore: string }[]>([])
+  const BoolFiltro = (
+    item: Record<string, unknown>,
+    boolf: { Nome: string; Valore: string }[],
+    pross?: Record<string, { Record?: { Dati?: Record<string, unknown>[] } }>,
+  ) => {
     let tmp = true
     if (boolf)
       boolf.forEach((itemfiltro) => {
-        if (itemfiltro !== '' && itemfiltro.Valore !== '') {
-          if (pross && pross[itemfiltro.Nome] && pross[itemfiltro.Nome]['Record']) {
-            const tr = pross[itemfiltro.Nome]['Record']['Dati'].filter((item: any) => {
-              return item['Campo3'].substr(0, itemfiltro.Valore.length) === itemfiltro.Valore
+        if (itemfiltro && itemfiltro.Valore !== '') {
+          const record = pross?.[itemfiltro.Nome]?.Record
+          if (record) {
+            const tr = (record.Dati ?? []).filter((row) => {
+              const campo3 = row['Campo3']
+              return (
+                typeof campo3 === 'string' &&
+                campo3.substr(0, itemfiltro.Valore.length) === itemfiltro.Valore
+              )
             })
-            tmp = tmp && tr.some((trItem: any) => trItem['Id'] === item[itemfiltro.Nome])
+            tmp = tmp && tr.some((trItem) => trItem['Id'] === item[itemfiltro.Nome])
           } else {
+            const valore = item[itemfiltro.Nome]
             tmp =
-              tmp && item[itemfiltro.Nome].substr(0, itemfiltro.Valore.length) === itemfiltro.Valore
+              tmp &&
+              typeof valore === 'string' &&
+              valore.substr(0, itemfiltro.Valore.length) === itemfiltro.Valore
           }
         }
       })
@@ -336,32 +383,35 @@ export function mymixin(props: any) {
   }
 
   /////////////////
-  const formatEuro = (amount: any) => {
-    let numreturn: any = new Intl.NumberFormat('it-IT', {
+  const formatEuro = (amount: number): string => {
+    let numreturn: string = new Intl.NumberFormat('it-IT', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(amount)
     numreturn = numreturn === 'NaN' ? '' : numreturn
     return numreturn
   }
-  const DatiCombo = (dati: any[], elemento: any, label: string) => {
-    let tmp: any = []
-    let ArrayTmp: any = []
-    let Stringa: any = ''
+  const DatiCombo = (
+    dati: Record<string, unknown>[],
+    elemento: number[] | undefined,
+    label: string,
+  ): { text: string; value: unknown }[] => {
+    let ArrayTmp: { text: string; value: unknown }[] = []
+    let Stringa = ''
     if (elemento) {
-      dati.forEach((item, index) => {
-        elemento.forEach((item: any) => {
-          const Campo = Object.keys(dati[0] ?? {})[item]
-          Stringa += (dati[index] ?? {})[Campo] + ' '
+      dati.forEach((record) => {
+        elemento.forEach((elementIndex) => {
+          const Campo = Object.keys(dati[0] ?? {})[elementIndex]
+          Stringa += String(Campo === undefined ? undefined : record[Campo]) + ' '
         })
         ArrayTmp.push({
           text: Stringa,
-          value: (dati[index] ?? {})['Id'],
+          value: record['Id'],
         })
         Stringa = ''
       })
     }
-    ArrayTmp = ArrayTmp.sort((a: any, b: any) => {
+    ArrayTmp = ArrayTmp.sort((a, b) => {
       if (a.text < b.text) {
         return -1
       } else if (a.text > b.text) {
@@ -369,18 +419,23 @@ export function mymixin(props: any) {
       }
       return 0
     })
-    tmp = [{ text: label, value: 'Tabella vuota' }, ...ArrayTmp]
-    return tmp
+    return [{ text: label, value: 'Tabella vuota' }, ...ArrayTmp]
   }
 
-  const OrdinamentoColonna = (elemento: number, array: any[]) => {
+  const OrdinamentoColonna = (
+    elemento: number,
+    array: Record<string, { Value: string | number }>[] ,
+  ) => {
     if (elemento === 0) return array
 
     return [...array].sort((a, b) => {
       const chiave = Object.keys(a)[elemento]
+      if (chiave === undefined) return 0
 
-      const aValue = a[chiave].Value
-      const bValue = b[chiave].Value
+      const aValue = a[chiave]?.Value
+      const bValue = b[chiave]?.Value
+
+      if (aValue === undefined || bValue === undefined) return 0
 
       if (aValue < bValue) return -1
       if (aValue > bValue) return 1

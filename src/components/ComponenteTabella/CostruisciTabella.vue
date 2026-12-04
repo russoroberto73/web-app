@@ -4,7 +4,7 @@
   </p>
   <div class="FormTabella grid" :id="IdTabella">
     <div class="m-auto">
-      <p v-if="CheckFiltro(ProssimoElemento).length > 0"
+      <p v-if="ProssimoElemento && CheckFiltro(ProssimoElemento).length > 0"
         class="bg-gray-300 m-2 w-[fit-content] flex flex-col rounded-md p-2 text-center">
         Filtro
       <div v-for="(filtro, index) in CheckFiltro(ProssimoElemento)" :key="index"
@@ -17,10 +17,10 @@
     </div>
     <table cellspacing="0" cellpadding="0">
       <tr>
-        <template v-for="(etichetta, index) in Intestazione">
+        <template v-for="(etichetta, index) in Intestazione" :key="index">
           <th v-if="index > 0">
-            {{ etichetta['Etichetta'] }}
-            <Ordinamento @click="OrdinaColonna(index)" v-if="etichetta['Etichetta'] !== 'Eliminazione'" />
+            {{ (etichetta as { Etichetta: string }).Etichetta }}
+            <Ordinamento @click="OrdinaColonna(index)" v-if="(etichetta as { Etichetta: string }).Etichetta !== 'Eliminazione'" />
             <BTNCestino class="BTNAzione" v-else @click="EliminaGruppo"
               :class="CheckGruppoDaEliminare ? '' : 'bg-gray-400 cursor-not-allowed'"
               :disabled="!CheckGruppoDaEliminare" />
@@ -33,13 +33,13 @@
       <template v-for="(item, index) in items" :key="index">
         <tr v-if="parseInt(index) < items.length" :class="ClassRiga(item.Id.Value)"> <!-- Escuode Id-->
           <td v-if="TestModificaElimina === 'E'">
-            <input type="checkbox" v-if="!VerificaEliminazione(item[Object.keys(item)[0]].Value)"
-              @click="() => ArrayIdEliminazione[index] ? ArrayIdEliminazione[index] = undefined : ArrayIdEliminazione[index] = item.Id.Value"
+            <input type="checkbox" v-if="!VerificaEliminazione(item[Object.keys(item)[0]!].Value)"
+              @click="() => ArrayIdEliminazione[Number(index)] ? delete ArrayIdEliminazione[Number(index)] : ArrayIdEliminazione[Number(index)] = item.Id.Value"
               :id="item.Id.Value" />
           </td>
           <TabellaForm :item="item" :Check="VerificaEsiste(item)" :n="n" :index="parseInt(index)"
             :IdAggiungiModificaElimina="IdAggiungiModificaElimina" v-for="n in Object.keys(item).length - 1" :key="n"
-            :class="item[Object.keys(item)[n]].Class" />
+            :class="item[Object.keys(item)[n]!].Class" />
           <td style="width: 150px;">
             <span v-if="item.Id.Value === 'soloinserimento'">
               <!-- <SoloInserimento :item="item" :index="parseInt(index)" :SelectIndex="!select[parseInt(index)]" /> -->
@@ -68,47 +68,48 @@
               <span v-else-if="item.Id.Value != -1" class="Centra">
                 <BTNModifica class="BTNAzione" @click="BTNAzione({ Tipo: 'AbilitaModifica', Id: item.Id.Value })" />
                 <BTNCestino
-                  :class="VerificaEliminazione(item[Object.keys(item)[0]].Value) ? 'BTNAzione BTNDisabilitato' : 'BTNAzione'"
+                  :class="VerificaEliminazione(item[Object.keys(item)[0]!].Value) ? 'BTNAzione BTNDisabilitato' : 'BTNAzione'"
                   @click="BTNAzione({
                     Tipo: 'AbilitaElimina', Id: item.Id.Value
-                  })" :disabled="VerificaEliminazione(item[Object.keys(item)[0]].Value)" />
+                  })" :disabled="VerificaEliminazione(item[Object.keys(item)[0]!].Value)" />
               </span>
             </span>
           </td>
         </tr>
       </template>
       <tr :class="ClassRiga('0')">
-        <td v-for="n in Object.keys(Use().ItemsStore[0]).length - 1" :key="n" v-if="TestModificaElimina === 'I'"
-          class="px-[10px]">
+        <template v-if="TestModificaElimina === 'I'">
+        <td v-for="n in Object.keys(Use().ItemsStore[0]).length - 1" :key="n" class="px-[10px]">
           <span v-if="!Use().ObjStore['Nessuno']">
             <span
-              v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Visibile === false || Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Visibile === undefined">
-              <textarea v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Type === 'textarea'"
-                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]]"
-                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Class" style="margin: 10px;" />
-              <select v-else-if="items[0][Object.keys(Use().ItemsStore[0])[n]].Type === 'select'"
-                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]]"
-                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Class">
-                <option v-for="(item, index) in Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Array"
+              v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Visibile === false || Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Visibile === undefined">
+              <textarea v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Type === 'textarea'"
+                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!]"
+                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Class" style="margin: 10px;" />
+              <select v-else-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Type === 'select'"
+                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!]"
+                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Class">
+                <option v-for="(item, index) in Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Array"
                   :key="index" :value="item.value">
                   {{ item.text }}
                 </option>
               </select>
-              <div v-else-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Type === 'toggle'">
+              <div v-else-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Type === 'toggle'">
                 <label class="inline-flex items-center cursor-pointer">
-                  <input type="checkbox" v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]]"
+                  <input type="checkbox" v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!]"
                     class="sr-only peer">
                   <div
                     class="relative w-11 h-6 bg-red-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
                   </div>
                 </label>
               </div>
-              <input :Type="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Type" v-else
-                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]]"
-                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Type === 'date' ? 'text-center' : ''" />
+              <input :Type="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Type" v-else
+                v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!]"
+                :class="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Type === 'date' ? 'text-center' : ''" />
             </span>
           </span>
         </td>
+        </template>
         <td class="Centra">
           <BTNAggiungi class="BTNAzione mt-[20px]" @click="BTNAzione({ Tipo: 'AbilitaAggiungi', Id: '0' })"
             v-if="TestModificaElimina != 'I'" />

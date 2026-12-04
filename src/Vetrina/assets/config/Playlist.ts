@@ -124,13 +124,13 @@ export const Youtube = ref([
 ])
 export const Link = computed(() => {
   return (id: number) => {
-    return "https://www.youtube.com/watch?v=" + Youtube.value[id].url
+    return "https://www.youtube.com/watch?v=" + Youtube.value[id]!.url
   }
 })
 
 export const Costruisci_img = computed(() => {
   return (id: number) => {
-    return "https://img.youtube.com/vi/" + Youtube.value[id].url + "/0.jpg"
+    return "https://img.youtube.com/vi/" + Youtube.value[id]!.url + "/0.jpg"
   }
 })
 import "@/Vetrina/assets/styles/Playlist.css"
