@@ -1,4 +1,7 @@
-export const LinkVetrina = [
+
+import type { RouteRecordRaw } from 'vue-router'
+
+const LinkVetrina: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'Home',
@@ -29,7 +32,7 @@ export const LinkVetrina = [
         name: 'HandiphoneSpecifiche',
         component: () => import('@/Vetrina/views/handiphone/Specifiche.vue'),
       },
-    ]
+    ],
   },
   {
     path: '/libri',
@@ -54,7 +57,8 @@ export const LinkVetrina = [
   {
     path: '/calendariofilosofico/:mese?/:anno?',
     name: 'CalendarioFilosofico',
-    component: () => import('@/Vetrina/views/CalendarioFilosofico/CalendarioFilosofico.vue'),
+    component: () =>
+      import('@/Vetrina/views/CalendarioFilosofico/CalendarioFilosofico.vue'),
   },
   {
     path: '/playlist',
@@ -67,3 +71,5 @@ export const LinkVetrina = [
     component: () => import('@/Vetrina/views/GiocoIdraulico/GiocoIdraulico.vue'),
   },
 ]
+
+export { LinkVetrina }

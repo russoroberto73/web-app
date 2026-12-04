@@ -1,7 +1,12 @@
 <template>
+  <div>
   <input v-model="filtro" /><br /><br />
-  <button @click="ordina('Campo2')">aas</button><br />
+  <button @click="ordina('Campo2')" class='hidden'>aas</button>
+  {{ Items }}<br /><br />
+  <div class="hidde">
   <Rtable :items="Items" :pinia="store" IdTabella="Tabella1" />
+  </div>
+  </div>
 </template>
 <script setup lang="ts">
   import { computed } from 'vue'
@@ -69,4 +74,8 @@
   })
 
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss">
+.FormTabella {
+  display: block;
+}
+</style>

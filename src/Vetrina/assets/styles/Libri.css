@@ -8,16 +8,19 @@
       @apply gap-7 mx-[50px];
     }
     @variant lg {
-      @apply gap-7 mx-[770px];
+      @apply gap-7 mx-[70px];
     }
     @variant xl {
-      @apply gap-[200px] mx-[150px];
+      @apply gap-7 ml-[50px] mr-[110px];
     }
     @variant 2xl {
-      @apply gap-[10px] mx-[100px]
+      @apply w-[1300px] m-auto
     }
     h2 {
-      @apply bg-sfondo text-white mt-0 pb-3;
+      @apply bg-sfondo text-white mt-0 text-xl pb-1;
+      @variant sm {
+        @apply text-xl
+      }
       @variant md {
         @apply text-2xl font-bold ;
       }
@@ -28,46 +31,45 @@
     .LibriListNonArrendersiMai {
       &:has(.Carta.Girata) {
         @variant mobile-xs {
-          @apply pb-[2410px];
+          @apply pb-[1950px];
         }
         @variant sm {
-          @apply pb-[1350px];
+          @apply pb-[1220px];
         }
         @variant md {
-          @apply pb-[1110px];
+          @apply pb-[1101px];
         }
         @variant lg {
-          @apply pb-[685px];
+          @apply pb-[734px];
         }
-        /*
         @variant xl {
-          @apply pb-[740px];
+          @apply pb-[604px];
         }
         @variant 2xl {
-          @apply pb-[390px];
-        }*/
+          @apply pb-[484px];
+        }
       }
     }
     .LibriListLaStradaVersoMe {
       &:has(.Carta.Girata) {
         @variant mobile-xs {
-          @apply pb-[2135px];
+          @apply pb-[1664px];
         }
         @variant sm {
-          @apply pb-[1190px];
+          @apply pb-[1044px];
         }
         @variant md {
-          @apply pb-[890px] mb-[20px];
+          @apply pb-[944px];
         }
         @variant lg {
-          @apply pb-[685px] mb-[20px];
-        }/*
+          @apply pb-[634px];
+        }
         @variant xl {
-          @apply pb-[540px] mb-[20px];
+          @apply pb-[534px];
         }
         @variant 2xl {
-          @apply pb-[240px] mb-[20px];
-        }*/
+          @apply pb-[384px];
+        }
       }
     }
     .LibriList {
@@ -75,25 +77,31 @@
         @apply bg-bottoni;
       }
       img {
-        @apply w-[150px] h-[200px] mx-auto my-4;
+        @apply w-full object-cover object-top;
+        @variant mobile-xs {
+         @apply h-[200px];
+        }
+        @variant sm {
+          @apply h-[350px];
+        }
         @variant md {
-          @apply w-[300px] h-[400px] mx-auto my-4;
+          @apply h-[370px];
         }
         @variant lg {
-          @apply w-[900px] h-[700px] mx-auto my-4;
+          @apply h-[550px];
         }
         @variant xl {
-          @apply w-[700px] h-[450px]
+          @apply h-[600px];
         }
         @variant 2xl {
-          @apply w-[800px] h-[800px]
+          @apply h-[800px]
         }
       }
       .Carta {
         @apply cursor-pointer perspective-[1000px];
 
         .CartaInterno {
-          @apply relative w-full mb-9
+          @apply relative mb-9 m-auto mx-3
          transform-3d transition-transform duration-700 ease-in-out;
 
           .CartaFaccia {
@@ -109,76 +117,51 @@
           }
           #NonArrendesiMai,
           #LaStradaVersoMe {
-            @apply rotate-y-180 flex flex-col justify-center bg-[#28547f] p-5 text-center text-white [overflow-wrap:anywhere] text-justify;
-            @variant mobile-xs {
-              @apply w-[165px];
+            @apply rotate-y-180 flex flex-col justify-center bg-[#28547f] p-5 text-center text-white [overflow-wrap:anywhere] text-justify px-0 mt-[-26px]; /*top 10*/
+            div {
+              @apply mx-[10px]
             }
-            @variant sm {
-              @apply w-[250px];
-            }
-            @variant md {
-              @apply w-[300px];
-            }
-            @variant lg {
-              @apply w-[460px];
-            }/*
-            @variant xl {
-              @apply w-[450px];
-            }
-            @variant 2xl {
-              @apply w-[1115px];
-            }*/
           }
           #NonArrendesiMai {
             @variant mobile-xs {
-              @apply h-[2350px] ml-[13px] mt-[-25px];
+              @apply h-[1900px];
             }
             @variant sm {
-              @apply h-[1350px] ml-[10px] mt-[-25px];
+              @apply h-[1170px];
             }
             @variant md {
-              @apply h-[1080px] ml-[10px] mt-[-25px];
+              @apply h-[1050px];
             }
             @variant lg {
-              @apply  ml-[15px] mt-[-25px] h-[700px];
+              @apply h-[750px];
             }
-            /*
             @variant xl {
-              @apply h-[750px] ml-[10px] mt-[-25px];
+              @apply h-[620px];
             }
             @variant 2xl {
-              @apply h-[400px] ml-[10px] mt-[-25px];
-            }*/
-            div {
-              @variant mobile-xs {
-                @apply mt-[0px];
-              }
-              @variant sm {
-                @apply mt-[0px];
-              }
+              @apply h-[500px];
             }
           }
 
           #LaStradaVersoMe {
             @variant mobile-xs {
-              @apply h-[2150px] ml-[13px] mt-[-25px];
+              @apply h-[1680px];
             }
             @variant sm {
-              @apply h-[1200px] ml-[8px] mt-[-25px];
+              @apply h-[1060px];
             }
             @variant md {
-              @apply h-[900px] mt-[-25px];
+              @apply h-[960px];
             }
             @variant lg {
-              @apply h-[700px] ml-[15px] mt-[-25px];
+              @apply h-[650px];
             }
-            /*
             @variant xl {
-              @apply h-[550px] ml-[10px] mt-[-25px];
+              @apply h-[550px];
             }
             @variant 2xl {
-              @apply h-[250px] ml-[10px] mt-[-25px];
-            }*/
+              @apply h-[400px];
+            }
           }
 
           button {
