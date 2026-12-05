@@ -20,7 +20,7 @@ import { LinkTest } from './test.routes'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    ...(hostname === 'new.russoroberto73.it' ? LinkVetrina : []),
+    ...(hostname === 'russoroberto73.it' ? LinkVetrina : []),
     ...(hostname === 'test.russoroberto73.it' ? LinkTest : []),
     {
       path: '/:pathMatch(.*)*',
