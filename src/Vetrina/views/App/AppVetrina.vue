@@ -1,5 +1,5 @@
 <template>
-  <div id="TestBreakpoint">{{ width }}</div>
+  <div id="TestBreakpoint" class="hidden">{{ width }}</div>
   <div id="Pagina">
     <Menu />
     <router-view />
