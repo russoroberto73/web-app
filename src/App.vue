@@ -6,7 +6,7 @@
 </script>
 
 <template>
-  <VetrinaApp v-if="Hostname === 'new.russoroberto73.it'" />
+  <VetrinaApp v-if="Hostname === 'russoroberto73.it'" />
   <TestApp v-else-if="Hostname === 'test.russoroberto73.it'" />
   <main v-else class="app-fallback">
     <h1>You did it!</h1>
