@@ -1,7 +1,14 @@
 import { ref, computed } from 'vue'
-import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
+import { storeToRefs } from 'pinia'
+import { useTable } from '@/Vetrina/composibleVetrina/useTable'
 import RassegnaStampaFinestraModaleArticolo from '@/Vetrina/views/RassegnaStampa/components/RassegnaStampaFinestraModale/RassegnaStampaFinestraModale.vue'
 import { MeseDaNumeroANome } from '@/assets/helpers/helpers'
+
+import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
+const useStore = DbVetrinaDashboard.TabelleStore('articoli')
+const store = useStore()
+const { getElenco: Dati } = storeToRefs(store)
+const { elenco: ElencoArticoli } = useTable(Dati)
 
 export const FinestraModale = ref(false)
 export const Articolo = computed(() => {
@@ -51,9 +58,9 @@ type TypeArray = Array<{
   let annoprec = ''
   let mese: string
    let giorno: string
-   const FirebaseRassegnaStampa = Pinia.Esperimento('articoli')
-   const elencoArticoli = JSON.parse(JSON.stringify(FirebaseRassegnaStampa().getElenco))
-   elencoArticoli.forEach((item: TypeArticolo) => {
+
+  ElencoArticoli.value.forEach((elemento) => {
+   const item = elemento as TypeArticolo
     obj = JSON.parse(JSON.stringify(item))
     data = item.Data
     anno = data.substr(6, 4)

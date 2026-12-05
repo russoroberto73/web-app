@@ -138,7 +138,13 @@ export const MiPresento_ts = {
 /////////////////////
 // Piano di Studi
 
-const FirebasePianoStudi = Pinia.Esperimento('esami')
+import { storeToRefs } from 'pinia'
+import { useTable } from '@/Vetrina/composibleVetrina/useTable'
+import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
+const FirebasePianoStudi = DbVetrinaDashboard.TabelleStore('esami')
+const useStore = FirebasePianoStudi()
+const { getElenco: Dati } = storeToRefs(useStore)
+const { elenco: ElencoEsami } = useTable(Dati)
 const Anno = ref(1)
 const Descrizione = `Per esecitarmi a lavorare sui database, sono partito proprio dalla tabella dei miei voti di laurea, è stato un modo per ricordarmi da dove sono partito.`
 const DidascaliaDiploma = ref('La mia Laurea')
@@ -146,7 +152,7 @@ const CambiaPagina = (annonew: number) => {
   Anno.value = annonew
 }
 const FiltraEsami = computed(() => {
-  return FirebasePianoStudi().getElenco.filter((item) => item.anno === (Anno.value ?? 1))
+  return ElencoEsami.value.filter((item) => item.anno === (Anno.value ?? 1))
 })
 
 export const PianoStudi_ts = {

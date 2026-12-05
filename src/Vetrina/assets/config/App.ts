@@ -1,13 +1,17 @@
 // Vetrina -> Homepage
 import { ref } from 'vue'
-import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
-
+//import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
+import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
 import Menu from '@/Vetrina/views/App/components/menu.vue'
 import '@/Vetrina/assets/styles/App.css'
 
-const FirebaseRassegnaStampa = Pinia.Esperimento('articoli')
+/*const FirebaseRassegnaStampa = Pinia.Esperimento('articoli')
 const FirebasePianoStudi = Pinia.Esperimento('esami')
 const FirebaseCalendarioFilosofico = Pinia.Esperimento('calendariofilosofico')
+*/
+const FirebaseRassegnaStampa = DbVetrinaDashboard.TabelleStore('articoli')
+const FirebasePianoStudi = DbVetrinaDashboard.TabelleStore('esami')
+const FirebaseCalendarioFilosofico = DbVetrinaDashboard.TabelleStore('calendariofilosofico')
 
 const width = ref('')
 const AggiornaWidth = () => {
@@ -36,11 +40,14 @@ const AggiornaWidth = () => {
   width.value = window.innerWidth + ' ' + screen
 }
 const Inizializza = () => {
-  FirebaseRassegnaStampa().Elenco().then(() => {
+  /*FirebaseRassegnaStampa().Elenco().then(() => {
     FirebasePianoStudi().Elenco().then(() => {
       FirebaseCalendarioFilosofico().Elenco()
     })
-  })
+  })*/
+  FirebaseRassegnaStampa().Elenco()
+  FirebasePianoStudi().Elenco()
+  FirebaseCalendarioFilosofico().Elenco()
 }
 
 AggiornaWidth()

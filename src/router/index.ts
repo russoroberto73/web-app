@@ -16,12 +16,15 @@ const hostname = window.location.hostname
 */
 import { LinkVetrina } from './vetrina.routers'
 import { LinkTest } from './test.routes'
+import { LinkWord } from './word.routes'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    ...(hostname === 'russoroberto73.it' ? LinkVetrina : []),
+    ...(hostname === 'russoroberto73.it' || hostname === 'sv.russoroberto73.it' ? LinkVetrina : []),
     ...(hostname === 'test.russoroberto73.it' ? LinkTest : []),
+    ...(hostname === 'word.russoroberto73.it' ? LinkWord : []),
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',

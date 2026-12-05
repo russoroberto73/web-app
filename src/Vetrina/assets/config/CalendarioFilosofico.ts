@@ -1,12 +1,18 @@
 import { ref, computed, onMounted } from 'vue'
 import router from '@/router'
 
-import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
+import { storeToRefs } from 'pinia'
+import { useTable } from '@/Vetrina/composibleVetrina/useTable'
+import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
+//import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
 //const DataCorrente = new Date()
 //const Anno = ref(String(DataCorrente.getFullYear()))
 //const Mese = ref(String(DataCorrente.getMonth() + 1).padStart(2, '0'))
 
-const Frasi = Pinia.Esperimento('calendariofilosofico')
+const FirebaseFrasi = DbVetrinaDashboard.TabelleStore('calendariofilosofico')
+const useStoreFrasi = FirebaseFrasi()
+const { getElenco: Dati } = storeToRefs(useStoreFrasi)
+const { elenco: Frasi } = useTable(Dati)
 
 const Gennaio = new URL(
   '/src/Vetrina/views/CalendarioFilosofico/Immagini/01_gennaio.png',
@@ -76,12 +82,12 @@ type TpeFrase = {
   Firma: string
 }
 const Anni = computed(() => {
-  return new Set(Frasi().getElenco.map((item) => (item as TpeFrase).Data.substring(6, 10)))
+  return new Set(Frasi.value.map((item) => (item as TpeFrase).Data.substring(6, 10)))
 })
 
 const FrasiDelMeseAnno = computed(() => {
   return (annomese: { Anno: string; Mese: string }) => {
-    return Frasi().getElenco.filter((item) => {
+    return Frasi.value.filter((item) => {
       const frase = item as TpeFrase
       return (
         Number(frase.Data.substring(3, 5)) === Number(annomese.Mese) &&
@@ -106,7 +112,7 @@ const Precedente = () => {
 
 const Inizializza = () => {
   onMounted(() => {
-    console.log('Inizializza CalendarioFilosofico')
+    //console.log('Inizializza CalendarioFilosofico')
     router.push({
       name: 'CalendarioFilosofico',
       params: {
