@@ -9,9 +9,7 @@ const ArrayIdEliminazione = ref<string[]>([])
   getElenco: Record<string, unknown>[]
 }
 */
-export function mymixin(
-  props: any
-) {
+export function mymixin(props: any) {
   const IdAggiungiModificaElimina = ref('')
   const Obj = ref()
   const ConvertiDataInglese = (Data: string) => {
@@ -26,20 +24,21 @@ export function mymixin(
   }
   const Intestazione = computed(() => {
     const tmp: object[] = []
-
-    const items = props.getElenco as Record<string, { Etichetta?: string }>[]
-    Object.entries(items).forEach(([item, row]) => {
-      if (parseInt(item) === 0) {
-        if (!row) return
-        Object.keys(row).forEach((iteminterno, index) => {
-          if (TestModificaElimina.value === 'E' && index === 1) {
-            tmp.push({ Campo: 'Eliminazione', Etichetta: 'Eliminazione' })
-          }
-          const Etichetta = row[iteminterno]?.Etichetta
-          tmp.push({ Campo: iteminterno, Etichetta: Etichetta ? Etichetta : iteminterno })
-        })
-      }
-    })
+    const items = props.items as Record<string, { Etichetta?: string }>[]
+    if (items) {
+      Object.entries(items).forEach(([item, row]) => {
+        if (parseInt(item) === 0) {
+          if (!row) return
+          Object.keys(row).forEach((iteminterno, index) => {
+            if (TestModificaElimina.value === 'E' && index === 1) {
+              tmp.push({ Campo: 'Eliminazione', Etichetta: 'Eliminazione' })
+            }
+            const Etichetta = row[iteminterno]?.Etichetta
+            tmp.push({ Campo: iteminterno, Etichetta: Etichetta ? Etichetta : iteminterno })
+          })
+        }
+      })
+    }
     return tmp
   })
 
@@ -424,7 +423,7 @@ export function mymixin(
 
   const OrdinamentoColonna = (
     elemento: number,
-    array: Record<string, { Value: string | number }>[] ,
+    array: Record<string, { Value: string | number }>[],
   ) => {
     if (elemento === 0) return array
 

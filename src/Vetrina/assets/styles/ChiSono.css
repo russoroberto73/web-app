@@ -178,7 +178,7 @@
       @include TestoPagina;
       color: var(--Testo);
       @apply desktop:ml-[30px] mb-[30px];
-      @screen mobile {
+      @variant mobile {
         @apply m-5;
       }
     }

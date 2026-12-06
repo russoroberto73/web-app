@@ -2,7 +2,6 @@
   <div>
   <input v-model="filtro" /><br /><br />
   <button @click="ordina('Campo2')" class='hidden'>aas</button>
-  {{ Items }}<br /><br />
   <div class="hidde">
   <Rtable :items="Items" :pinia="store" IdTabella="Tabella1" />
   </div>

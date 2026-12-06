@@ -1,5 +1,4 @@
 import { ref, computed, watch, type Component, nextTick } from 'vue'
-import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
 import { useRoute } from 'vue-router'
 // Chi Sono
 import MiPresento from '@/Vetrina/views/chisono/components/mipresento/MiPresento.vue'

@@ -25,14 +25,14 @@ h3 {
   @apply w-[350px] m-auto;
   @apply md:w-[800px];
   @apply lg:w-[800px];
-  @screen desktop {
+  @variant desktop {
     @apply w-[800px] h-[330px] text-start;
   }
 }
 #Competenze {
   @apply m-auto;
   @apply w-[304px] h-[900px];
-  @screen md {
+  @variant md {
     @apply w-[760px] h-[400px];
   }
   @apply lg:w-[760px];

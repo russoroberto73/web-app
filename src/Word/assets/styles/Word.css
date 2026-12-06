@@ -1,0 +1,13 @@
+@import '@/assets/styles/main.css';
+#Predizione  {
+  @apply w-[90%] h-[30px] text-[30px] mb-5
+}
+textarea {
+  @apply w-[90%] h-[100vh] float-left text-[40px] border-1 bg-gray-100 mt-[35px]
+}
+button {
+  @apply bg-red-500 text-[30px] mb-5 flex m-auto
+}
+#Contatore {
+  @apply text-[80px] text-center
+}

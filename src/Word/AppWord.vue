@@ -1,7 +1,10 @@
 <template>
   <div id="AppWord">
-  word app
+  <RouterView />
   </div>
 </template>
 <script setup lang="ts">
+
+  import { AppWord } from '@/Word/assets/config/App'
+  AppWord.Inizializza()
 </script>

@@ -10,16 +10,16 @@
   color: #fff;
   .box {
     margin: 0 auto;
-    @screen xl {
+    @variant xl {
       width: 1050px;
     }
-    @screen lg {
+    @variant lg {
       width: 790px;
     }
-    @screen md {
+    @variant md {
       width: 550px;
     }
-    @screen xs {
+    @variant xs {
       width: 260px;
       margin: 0 auto;
     }

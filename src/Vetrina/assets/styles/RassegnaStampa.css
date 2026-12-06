@@ -30,7 +30,7 @@
     }
     #DivChiudi {
       @apply float-right m-3;
-      @screen mobile {
+      @variant mobile {
         @apply relative left-[10px] top-[-80px];
       }
       @apply md:mt-[35px];
