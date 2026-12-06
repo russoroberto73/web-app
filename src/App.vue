@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { getDomainArea } from './config/domini'
+  import { getDomainArea } from '@/config/domini'
   const Area = getDomainArea()
 </script>
 
