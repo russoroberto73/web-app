@@ -1,11 +1,12 @@
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useTable } from '@/Vetrina/composibleVetrina/useTable'
+import { useTable } from '@/Firebase/useTable'
 import RassegnaStampaFinestraModaleArticolo from '@/Vetrina/views/RassegnaStampa/components/RassegnaStampaFinestraModale/RassegnaStampaFinestraModale.vue'
 import { MeseDaNumeroANome } from '@/assets/helpers/helpers'
+import { ConnDb } from '@/Firebase/conn/VetrinaDashboard'
 
-import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
-const useStore = DbVetrinaDashboard.TabelleStore('articoli')
+import { Db } from '@/Firebase/Store'
+const useStore = Db.TabelleStore(ConnDb, 'articoli')
 const store = useStore()
 const { getElenco: Dati } = storeToRefs(store)
 const { elenco: ElencoArticoli } = useTable(Dati)
@@ -38,7 +39,7 @@ type TypeArray = Array<{
   Articoli: TypeArrayArticoli
 }>
 
- const ArrayArticoli = computed(() => {
+const ArrayArticoli = computed(() => {
   let tmp: TypeArrayArticoli = [
     {
       Id: '0',
@@ -57,10 +58,10 @@ type TypeArray = Array<{
   let anno: string
   let annoprec = ''
   let mese: string
-   let giorno: string
+  let giorno: string
 
   ElencoArticoli.value.forEach((elemento) => {
-   const item = elemento as TypeArticolo
+    const item = elemento as TypeArticolo
     obj = JSON.parse(JSON.stringify(item))
     data = item.Data
     anno = data.substr(6, 4)
@@ -71,7 +72,7 @@ type TypeArray = Array<{
       tmp.push({
         Id: obj.Id,
         Titolo: obj.Titolo,
-        Img:  new URL(`/src/Vetrina/views/RassegnaStampa/Immagini/${obj.Img}.jpg`, import.meta.url).href,
+        Img: new URL(`/src/Vetrina/views/RassegnaStampa/Immagini/${obj.Img}.jpg`, import.meta.url).href,
         Data: giorno + ' ' + nomemese + ' ' + anno,
         Anno: anno,
         Fonte: obj.Fonte,
@@ -94,7 +95,7 @@ type TypeArray = Array<{
   })
   tutto.splice(0, 1)
   return tutto
- })
+})
 import "@/Vetrina/assets/styles/RassegnaStampa.css"
 export const RassegnaStampa_ts = {
   ArrayArticoli,
@@ -106,9 +107,9 @@ export const RassegnaStampa_ts = {
 import ChiudiFinestraModale from '@/assets/svg/img.vue'
 
 
-  const ComponiImmagine = (img: string) => {
-    return new URL(img, import.meta.url).href
-  }
+const ComponiImmagine = (img: string) => {
+  return new URL(img, import.meta.url).href
+}
 const BTNChiudiFinestraModale = (emit: (event: 'chiudi') => void) => {
   emit('chiudi')
 }

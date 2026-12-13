@@ -1,9 +1,10 @@
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useTable } from '@/Vetrina/composibleVetrina/useTable'
-import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
-//const FirebaseHandiphoneCategorie = DbVetrinaDashboard.TabelleStore('handiphonecategorie')
-const FirebaseHandiphoneParoleFrasi = DbVetrinaDashboard.TabelleStore('handiphonefrasi')
+import { useTable } from '@/Firebase/useTable'
+import { Db } from '@/Firebase/Store'
+import { ConnDb } from '@/Firebase/conn/VetrinaDashboard'
+//const FirebaseHandiphoneCategorie = Db.TabelleStore('handiphonecategorie')
+const FirebaseHandiphoneParoleFrasi = Db.TabelleStore(ConnDb, 'handiphonefrasi')
 
 
 /*const useStoreCategorie = FirebaseHandiphoneCategorie()
@@ -75,4 +76,4 @@ const Onkeyup = (chr: string) => {
 }
 
 import '@/Word/assets/styles/Word.css'
-export  { Testo, Predizione, Backup, Max, Contatore, Contatore_, Onkeyup }
+export { Testo, Predizione, Backup, Max, Contatore, Contatore_, Onkeyup }

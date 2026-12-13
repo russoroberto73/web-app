@@ -6,6 +6,6 @@
   </div>
 </template>
 <script setup lang="ts">
-  import { Menu, width, Inizializza } from '@/Vetrina/assets/config/App'
+  import { Menu, width, Inizializza } from '@/Vetrina/assets/config/AppVetrina'
   Inizializza()
 </script>

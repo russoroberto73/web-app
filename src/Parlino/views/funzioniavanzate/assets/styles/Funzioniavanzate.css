@@ -1,0 +1,43 @@
+@import '@/assets/styles/main.css';
+
+.Box {
+        @apply w-full h-[275px];
+        @apply grid grid-cols-2 h-[calc(100vh-115px)];
+
+        #Parte1 {
+            @apply bg-gradient-to-r from-ideatore to-white flex justify-end items-center;
+        }
+
+        #Parte2 {
+            @apply text-black bg-white;
+        }
+    }
+
+    #Contenuto {
+        @apply grid absolute top-[120px] left-0 w-full flex items-center justify-center text-black;
+
+        div {
+            @apply text-[15px];
+            @apply sm:text-[20px];
+            @apply md:text-[25px];
+            @apply lg:text-[30px];
+            @apply desktop:text-[35px];
+        }
+
+        #Titolo {
+            @apply text-[22px] font-bold mt-[30px] mb-[10px] text-black;
+            @apply sm:text-[37px];
+            @apply md:text-[40px];
+            @apply lg:text-[50px];
+            @apply desktop:text-[60px];
+        }
+    }
+
+    .Titoletto {
+        @apply font-extrabold mt-8 mb-0 text-left;
+        @apply text-[20px];
+        @apply sm:text-[25px];
+        @apply md:text-[30px];
+        @apply lg:text-[35px];
+        @apply desktop:text-[40px];
+    }

@@ -58,4 +58,13 @@ const MeseDaNumeroANome = computed(() => {
   }
 })
 
-export { MeseDaNumeroANome }
+const DataItaliana = (data: string | undefined) => {
+  if (!data) return ""
+  const [anno, mese, giorno] = data.split("-")
+  if (mese) {
+    return `${giorno} ${MeseDaNumeroANome.value(mese)} ${anno}`
+  } else {
+    return ""
+  }
+}
+export { MeseDaNumeroANome, DataItaliana }

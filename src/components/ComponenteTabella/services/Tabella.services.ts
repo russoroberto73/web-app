@@ -1,12 +1,12 @@
 import { ref as firebaseRef, get, push, update, remove, child } from 'firebase/database'
 import type { DataSnapshot } from 'firebase/database'
-import { db } from '@/stores/ConnTest'
+import { ConnDb } from '@/Firebase/conn/Test'
 type Elemento = {
   Id?: string
   [key: string]: unknown
 }
 export function useCrud(tabella: string) {
-  const TabellaRef = firebaseRef(db, tabella)
+  const TabellaRef = firebaseRef(ConnDb, tabella)
   async function Elenco(): Promise<Elemento[]> {
     const collezione: Elemento[] = []
     try {

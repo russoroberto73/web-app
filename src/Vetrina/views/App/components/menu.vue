@@ -9,7 +9,7 @@
       </li>
     </ul>
     <ul id="Desktop">
-      <li v-for="(link, index) in Links" :key="index" :class="LinkCorrente === link.Path ? link.Attivo : ''">
+      <li v-for="(link, index) in Links" :key="index" :class="link.Path.toUpperCase() === LinkCorrente.toUpperCase() ? link.Attivo : ''">
         <router-link :to="{ name: link.Nome }" :class="link.ml">
           <span />
           <div class="Etichetta" v-html="link.Etichetta" />

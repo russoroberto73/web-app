@@ -61,6 +61,6 @@
 
 <style lang="scss" scoped>
     td {
-        @apply p-1;
+        padding: 1px;
     }
 </style>

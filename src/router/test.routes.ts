@@ -1,7 +1,12 @@
 export const LinkTest = [
   {
     path: '/',
-    name: 'tabella',
-    component: () => import('../Test/views/Tabella.vue'),
+    name: 'HomeTest',
+    component: () => import('@/Test/views/Tabella.vue'),
   },
+  {
+    path: '/tabella',
+    name: 'Tabella',
+    component: () => import('@/Test/views/Tabella.vue'),
+  }
 ]

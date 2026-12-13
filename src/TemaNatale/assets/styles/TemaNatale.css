@@ -1,0 +1,9 @@
+@import '@/assets/styles/main.css';
+
+.Attivo {
+  @apply bg-bottoni;
+}
+
+input {
+  @apply bg-white;
+}

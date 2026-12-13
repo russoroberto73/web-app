@@ -1,0 +1,34 @@
+@import '@/assets/styles/main.css';
+
+  #Pagina {
+    background-color: #1D1D1B;
+    @apply w-full h-[calc(100vh-115px)] flex flex-col text-white;
+    @apply text-[15px]
+  }
+  #Logo {
+    @apply !w-[50px] mr-5 mt-[-30px];
+    @apply sm:!w-[70px] mt-[-30px];
+    @apply md:!w-[100px];
+    @apply lg:!w-[120px];
+    @apply desktop:!w-[150px];
+  }
+  #Box {
+    @apply desktop:w-[1150px] grid grid-rows-2 desktop:m-auto desktop:mt-[-20px];
+  }
+
+  img {
+    @apply w-[250px]  ml-6 pt-4;
+    @apply sm:w-[400px] sm:mt-[-20px];
+    @apply md:w-[500px] md:mt-[-40px];
+    @apply lg:w-[580px] lg:ml-[30px] lg:mt-[-60px];
+    @apply desktop:w-[580px] desktop:ml-[30px] desktop:mt-[-60px];
+
+  }
+
+  #Testo {
+    @apply pr-4 mt-6 text-right mr-4;
+    @apply sm:text-[23px];
+    @apply md:text-[28px] md:mt-[10px];
+    @apply lg:text-[33px] lg:mt-[-20px] lg:mr-10;
+    @apply desktop:text-[40px] desktop:mt-[-20px];
+  }

@@ -1,0 +1,280 @@
+.
+├── e2e
+│   ├── tsconfig.json
+│   └── vue.spec.ts
+├── .editorconfig
+├── env.d.ts
+├── eslint.config.ts
+├── .gitattributes
+├── .gitignore
+├── index.html
+├── .oxlintrc.json
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── .prettierrc.json
+├── public
+│   └── favicon.ico
+├── README.md
+├── src
+│   ├── AppTest.vue
+│   ├── appunti.txt
+│   ├── App.vue
+│   ├── assets
+│   │   ├── helpers
+│   │   │   └── helpers.ts
+│   │   ├── styles
+│   │   │   └── main.css
+│   │   └── svg
+│   │       └── img.vue
+│   ├── components
+│   │   └── ComponenteTabella
+│   │       ├── assets
+│   │       │   └── Style.scss
+│   │       ├── BTNAbilitaCampo.vue
+│   │       ├── CampiForzaModifica.vue
+│   │       ├── CampiModifica.vue
+│   │       ├── composables
+│   │       │   └── useTable.ts
+│   │       ├── CostruisciTabella.vue
+│   │       ├── iconesvg
+│   │       │   ├── Aggiungi.vue
+│   │       │   ├── Cestino.vue
+│   │       │   ├── Conferma.vue
+│   │       │   ├── Indietro.vue
+│   │       │   ├── Modifica.vue
+│   │       │   ├── Ordinamento.vue
+│   │       │   └── Salva.vue
+│   │       ├── Lettura.vue
+│   │       ├── Script.ts
+│   │       ├── Select.vue
+│   │       ├── services
+│   │       │   └── Tabella.services.ts
+│   │       ├── SoloInserimento.vue
+│   │       ├── stores
+│   │       │   └── CostruisciTabella.module.ts
+│   │       ├── TabellaForm.vue
+│   │       ├── Textarea.vue
+│   │       └── Toggle.vue
+│   ├── config
+│   │   └── domini.ts
+│   ├── Firebase
+│   │   ├── conn
+│   │   │   ├── Test.ts
+│   │   │   └── VetrinaDashboard.ts
+│   │   ├── Service.ts
+│   │   ├── Store.ts
+│   │   └── useTable.ts
+│   ├── main.ts
+│   ├── Parlino
+│   │   ├── assets
+│   │   │   ├── config
+│   │   │   └── styles
+│   │   └── Parlino.vue
+│   ├── router
+│   │   ├── index.ts
+│   │   ├── parlino.ts
+│   │   ├── TemNatale.ts
+│   │   ├── test.routes.ts
+│   │   ├── vetrina.routers.ts
+│   │   └── word.routes.ts
+│   ├── stores
+│   ├── TemaNatale
+│   │   ├── assets
+│   │   │   ├── config
+│   │   │   └── styles
+│   │   └── views
+│   │       └── TemaNatale.vue
+│   ├── Test
+│   │   └── views
+│   │       └── Tabella.vue
+│   ├── __tests__
+│   │   └── App.spec.ts
+│   ├── Vetrina
+│   │   ├── assets
+│   │   │   ├── config
+│   │   │   │   ├── App.ts
+│   │   │   │   ├── BottoneMenu.ts
+│   │   │   │   ├── CalendarioFilosofico.ts
+│   │   │   │   ├── ChiSono.ts
+│   │   │   │   ├── FinestraModaleCurriculum.ts
+│   │   │   │   ├── Handiphone.ts
+│   │   │   │   ├── Homepage.ts
+│   │   │   │   ├── Libri.ts
+│   │   │   │   ├── MenuApp
+│   │   │   │   │   ├── iconemenu.vue
+│   │   │   │   │   ├── MenuAppArrayLink.ts
+│   │   │   │   │   └── MenuApp.ts
+│   │   │   │   ├── Playlist.ts
+│   │   │   │   └── RassegnaStampa.ts
+│   │   │   ├── styles
+│   │   │   │   ├── App.css
+│   │   │   │   ├── BottoneMenu.css
+│   │   │   │   ├── CalendarioFilosofico.css
+│   │   │   │   ├── ChiSono.css
+│   │   │   │   ├── Contatti.css
+│   │   │   │   ├── FinestraModaleCurriculum.css
+│   │   │   │   ├── Handiphone.css
+│   │   │   │   ├── Homepage.css
+│   │   │   │   ├── Libri.css
+│   │   │   │   ├── menu.css
+│   │   │   │   ├── Playlist.css
+│   │   │   │   └── RassegnaStampa.css
+│   │   │   └── svgicone.vue
+│   │   └── views
+│   │       ├── App
+│   │       │   ├── AppVetrina.vue
+│   │       │   └── components
+│   │       │       └── menu.vue
+│   │       ├── CalendarioFilosofico
+│   │       │   ├── CalendarioFilosofico.vue
+│   │       │   └── Immagini
+│   │       │       ├── 01_gennaio.png
+│   │       │       ├── 02_febbraio.png
+│   │       │       ├── 03_marzo.png
+│   │       │       ├── 04_aprile.png
+│   │       │       ├── 05_maggio.png
+│   │       │       ├── 06_giugno.png
+│   │       │       ├── 07_luglio.png
+│   │       │       ├── 08_agosto.png
+│   │       │       ├── 09_settembre.png
+│   │       │       ├── 10_ottobre.png
+│   │       │       ├── 11_novembre.png
+│   │       │       └── 12_dicembre.png
+│   │       ├── chisono
+│   │       │   ├── ChiSono.vue
+│   │       │   └── components
+│   │       │       ├── cittadinanza
+│   │       │       │   ├── CittadinanzaAttiva.vue
+│   │       │       │   ├── config
+│   │       │       │   │   └── index.ts
+│   │       │       │   ├── Immagini
+│   │       │       │   │   └── tg3.jpg
+│   │       │       │   └── styles
+│   │       │       │       └── CittadinanzaAttiva.css
+│   │       │       ├── mipresento
+│   │       │       │   ├── Immagini
+│   │       │       │   │   ├── mauro.png
+│   │       │       │   │   ├── MiPresento1.png
+│   │       │       │   │   ├── MiPresento2.png
+│   │       │       │   │   ├── MiPresento3.png
+│   │       │       │   │   └── MiPresento4.png
+│   │       │       │   └── MiPresento.vue
+│   │       │       ├── pianodistudi
+│   │       │       │   ├── Immagini
+│   │       │       │   │   ├── diploma.jpg
+│   │       │       │   │   └── proclamazione.jpg
+│   │       │       │   └── PianoStudi.vue
+│   │       │       └── ricercadelse
+│   │       │           ├── Immagini
+│   │       │           │   ├── Camaleonte.png
+│   │       │           │   ├── LaMiaSpirale.png
+│   │       │           │   ├── LaSpirale.jpg
+│   │       │           │   └── Numerologia.jpg
+│   │       │           ├── layout
+│   │       │           │   └── LayoutRicercaDelSe.vue
+│   │       │           └── RicercaDelSe.vue
+│   │       ├── contatti
+│   │       │   ├── Contatti.vue
+│   │       │   └── immagini
+│   │       │       └── reggia_venaria.jpg
+│   │       ├── GiocoIdraulico
+│   │       │   └── GiocoIdraulico.vue
+│   │       ├── handiphone
+│   │       │   ├── Descrizione.vue
+│   │       │   ├── Handiphone.vue
+│   │       │   ├── Ideatore.vue
+│   │       │   ├── immagini
+│   │       │   │   ├── Apphp.png
+│   │       │   │   ├── HandiphoneFotoRoby.jpg
+│   │       │   │   ├── Handiphonefotorobysmartphone.png
+│   │       │   │   └── Parlino.png
+│   │       │   └── Specifiche.vue
+│   │       ├── homepage
+│   │       │   ├── components
+│   │       │   │   ├── BottoneMenu.vue
+│   │       │   │   └── FinestraModaleCurriculum.vue
+│   │       │   ├── Homepage.vue
+│   │       │   └── immagini
+│   │       │       ├── Chiudi.svg
+│   │       │       ├── HomepageDesktop.jpg
+│   │       │       └── HomepageMobile.jpg
+│   │       ├── Libri
+│   │       │   ├── immagini
+│   │       │   │   ├── copertina_lastradaversome.jpg
+│   │       │   │   └── copertina_nonarrendersimai.jpg
+│   │       │   └── Libri.vue
+│   │       ├── MassMedia
+│   │       │   ├── MassMedia.vue
+│   │       │   └── video
+│   │       │       └── il_posto_giusto.mp4
+│   │       ├── Playlist
+│   │       │   └── Playlist.vue
+│   │       └── RassegnaStampa
+│   │           ├── components
+│   │           │   └── RassegnaStampaFinestraModale
+│   │           │       └── RassegnaStampaFinestraModale.vue
+│   │           ├── Immagini
+│   │           │   ├── 01_13giu1997.jpg
+│   │           │   ├── 02_8ott2000.jpg
+│   │           │   ├── 03_22mar2002.jpg
+│   │           │   ├── 04_6mag2003.jpg
+│   │           │   ├── 05_24lug2004.jpg
+│   │           │   ├── 06_30lug2004.jpg
+│   │           │   ├── 07_sett2004.jpg
+│   │           │   ├── 08_2sett2004.jpg
+│   │           │   ├── 09_26nov2004.jpg
+│   │           │   ├── 10_dic2004.jpg
+│   │           │   ├── 11_3dic2004.jpg
+│   │           │   ├── 12_8dic2004.jpg
+│   │           │   ├── 13_25feb2005.jpg
+│   │           │   ├── 14_mar2005.jpg
+│   │           │   ├── 15_28giu2015.jpg
+│   │           │   ├── 16_14feb2006.jpg
+│   │           │   ├── 17_10dic2014.jpg
+│   │           │   ├── 18_12dic2014.jpg
+│   │           │   ├── 19_3feb2015.jpg
+│   │           │   ├── 20_17lug2015.jpg
+│   │           │   ├── 21_29lug2015.jpg
+│   │           │   ├── 22_3sett2015.jpg
+│   │           │   ├── 23_15sett2015.jpg
+│   │           │   ├── 24_13ott2015.jpg
+│   │           │   ├── 25_3nov2015.jpg
+│   │           │   ├── 26_9dic2015.jpg
+│   │           │   ├── 27_15dic2015.jpg
+│   │           │   ├── 28_22dic2015.jpg
+│   │           │   ├── 29_3ott2016.jpg
+│   │           │   ├── 30_12gen2018.jpg
+│   │           │   ├── 31_18gu2021.jpg
+│   │           │   ├── 32_3sett2021.jpg
+│   │           │   ├── 33_9dic2022.jpg
+│   │           │   ├── 34_24feb2023.jpg
+│   │           │   └── Thumbs.db
+│   │           └── RassegnaStampa.vue
+│   ├── views
+│   │   ├── 404.vue
+│   │   ├── HomeAdmin.vue
+│   │   ├── HomeParlino.vue
+│   │   ├── HomeTest.vue
+│   │   └── Home.vue
+│   └── Word
+│       ├── AppWord.vue
+│       ├── assets
+│       │   ├── config
+│       │   │   ├── App.ts
+│       │   │   └── Word.ts
+│       │   └── styles
+│       │       └── Word.css
+│       └── views
+│           └── Word.vue
+├── struttura.txt
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── tsconfig.vitest.json
+├── vite.config.ts
+├── vitest.config.ts
+└── .vscode
+    └── extensions.json
+
+79 directories, 199 files

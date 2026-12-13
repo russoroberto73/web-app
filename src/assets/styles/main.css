@@ -16,6 +16,8 @@
   --color-debug: gray;
   --color-IntestazioneTabella: #bbd6ea;
   --color-SfondoRassegna: #28547F;
+  --color-ideatore: #487EAC;
+
 
   --font-roboto: Roboto, sans-serif;
 
@@ -33,6 +35,11 @@
 @custom-variant desktop (@media (min-width: 1025px));
 @custom-variant boxBottone-hover (&:where(#boxBottone:hover *));
 
+html,
+body,
+#app {
+  @apply bg-sfondo;
+}
 .TitoloPagina {
   @apply text-bottoni font-black m-[0px] text-center my-[50px];
   @apply text-[6vw] desktop:text-[80px] w-[100%];

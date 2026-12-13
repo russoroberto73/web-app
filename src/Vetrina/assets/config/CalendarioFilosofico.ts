@@ -2,14 +2,14 @@ import { ref, computed, onMounted } from 'vue'
 import router from '@/router'
 
 import { storeToRefs } from 'pinia'
-import { useTable } from '@/Vetrina/composibleVetrina/useTable'
-import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
-//import { Pinia } from '@/Vetrina/storesVetrina/TabellaFirebse'
+import { useTable } from '@/Firebase/useTable'
+import { Db } from '@/Firebase/Store'
+import { ConnDb } from '@/Firebase/conn/VetrinaDashboard'
 //const DataCorrente = new Date()
 //const Anno = ref(String(DataCorrente.getFullYear()))
 //const Mese = ref(String(DataCorrente.getMonth() + 1).padStart(2, '0'))
 
-const FirebaseFrasi = DbVetrinaDashboard.TabelleStore('calendariofilosofico')
+const FirebaseFrasi = Db.TabelleStore(ConnDb, 'calendariofilosofico')
 const useStoreFrasi = FirebaseFrasi()
 const { getElenco: Dati } = storeToRefs(useStoreFrasi)
 const { elenco: Frasi } = useTable(Dati)

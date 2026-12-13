@@ -29,5 +29,9 @@
 </template>
 
 <script setup lang="ts">
-import { Testo, Predizione, Backup, Max, Contatore, Onkeyup } from '@/Word/assets/config/Word'
+  import { onMounted } from 'vue'
+  import { Testo, Predizione, Backup, Max, Contatore, Contatore_, Onkeyup } from '@/Word/assets/config/Word'
+onMounted(() => {
+  Contatore_()
+})
 </script>

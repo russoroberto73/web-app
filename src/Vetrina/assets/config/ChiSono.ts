@@ -138,9 +138,10 @@ export const MiPresento_ts = {
 // Piano di Studi
 
 import { storeToRefs } from 'pinia'
-import { useTable } from '@/Vetrina/composibleVetrina/useTable'
-import { DbVetrinaDashboard } from '@/Vetrina/storesVetrina/TabellaStore'
-const FirebasePianoStudi = DbVetrinaDashboard.TabelleStore('esami')
+import { useTable } from '@/Firebase/useTable'
+import { Db } from '@/Firebase/Store'
+import { ConnDb } from '@/Firebase/conn/VetrinaDashboard'
+const FirebasePianoStudi = Db.TabelleStore(ConnDb, 'esami')
 const useStore = FirebasePianoStudi()
 const { getElenco: Dati } = storeToRefs(useStore)
 const { elenco: ElencoEsami } = useTable(Dati)

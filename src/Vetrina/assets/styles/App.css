@@ -4,6 +4,6 @@
 }
 
 #Pagina {
-  @apply w-[100%] h-[100vh] bg-sfondo;
+  @apply w-[100%] bg-sfondo;
   @apply mobile:w-[100%];
 }

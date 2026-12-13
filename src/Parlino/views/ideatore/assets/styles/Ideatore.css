@@ -1,0 +1,42 @@
+@import '@/assets/styles/main.css';
+
+.Box {
+    @apply grid h-[calc(100vh-115px)];
+    @apply grid-cols-2;
+    #Parte1 {
+        @apply bg-gradient-to-r from-ideatore to-white h-[100%] flex justify-end items-center;
+        @apply text-right text-[75px] pr-[5vw];
+    }
+
+    #Parte2 {
+        @apply text-black bg-white;
+        @variant desktop {
+            @apply text-[34px] flex items-center justify-center h-[100%] text-left w-[500px];
+        }
+    }
+}
+#Contenuto {
+  @apply grid sm:grid-cols-2 md:grid-cols-2 absolute top-[120px] left-0 w-full flex items-center justify-center;
+  @apply lg:h-[calc(100vh-120px)] desktop:h-[calc(100vh-120px)] lg:grid-cols-2 desktop:grid-cols-2;
+  #Immagine img {
+    @apply w-[250px] mobile:m-auto;
+    @apply md:w-[500px];
+    @apply lg:w-[600px];
+    @apply desktop:w-[700px] desktop:float-right;
+  }
+  #Testo1 {
+    @apply w-[360px] text-[16px] text-right;
+    @apply sm:w-[290px] sm:text-right sm:text-[60px] mt-[50px];
+    @apply md:text-[75px] md:w-[300px] md:mt-[90px];
+    @apply lg:text-[80px] lg:text-right lg:w-full lg:pr-5 lg:mt-[-20px];
+    @apply desktop:text-[90px] desktop:text-right desktop:w-full desktop:pr-5;
+  }
+  #Testo2 {
+    @apply w-[360px] text-[16px] text-justify p-4;
+    @apply mobile-xs:text-[20px];
+    @apply sm:w-[290px] sm:text-justify sm:text-[25px] sm:p-2 sm:mt-[50px];
+    @apply md:text-[26px] md:w-[290px] md:mt-[90px];
+    @apply lg:text-[35px] lg:text-justify lg:w-full lg:px-5;
+    @apply desktop:text-[40px] desktop:text-justify desktop:w-full desktop:w-[500px] desktop:mt-[10px];
+  }
+}

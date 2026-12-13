@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getDomainArea } from '@/config/domini'
 const Area = getDomainArea()
-console.log(Area)
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -13,5 +12,4 @@ const router = createRouter({
     },
   ],
 })
-
 export default router

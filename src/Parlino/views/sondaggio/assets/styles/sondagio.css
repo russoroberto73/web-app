@@ -1,0 +1,97 @@
+@import '@/assets/styles/main.css';
+#Box {
+        @apply grid h-[calc(100vh-117px)];
+        @apply grid-cols-2;
+
+        #Parte1 {
+            @apply bg-gradient-to-r from-ideatore to-white h-[calc(100vh-117px)];
+            @apply text-[50px];
+
+            #struttura {
+                @apply w-[130px];
+                @apply sm:w-[170px];
+                @apply md:w-[200px];
+                @apply lg:w-[270px];
+                @variant desktop {
+                    @apply w-[280px];
+                }
+            }
+
+            #cassa {
+                @variant mobile-xs {
+                    width: 50px !important;
+                }
+                @variant sm {
+                    width: 80px !important;
+                }
+                @variant md {
+                    width: 100px !important;
+                }
+            }
+
+            #cellulare {
+                @variant mobile-xs {
+                    padding: 10px !important;
+                }
+
+                @variant desktop {
+                    @apply h-[180px];
+                }
+            }
+
+            #cassa {
+                @apply w-[100px];
+
+                @variant desktop {
+                    @apply w-[90px];
+                }
+            }
+
+            #cellulare {
+                @variant mobile-xs {
+                    width: 80px !important;
+                }
+
+                @variant desktop {
+                    @apply w-[130px] h-[250px];
+                }
+            }
+
+            @variant desktop {
+                @apply text-right text-[75px] pr-[5vw];
+            }
+        }
+
+        #Parte2 {
+            @apply text-black bg-white text-center m-auto w-full;
+            @apply text-[13px] flex items-center justify-center h-[calc(100vh-117px)] flex flex-col justify-center items-center;
+            @apply sm:text-[22px];
+            @apply md:text-[30px] md:w-[90%] lg:text-[45px] lg:w-[90%] desktop:text-[50px];
+        }
+
+        #Parlino {
+            @apply text-blue-900 font-bold;
+            font-family: 'Freestyle Script', cursive;
+        }
+    }
+    #invia {
+        @apply mt-7 border border-blue-900 p-4 mb-2 rounded-[45px] text-[2.7vw];
+        @variant mobile-xs {
+            margin-top: 20px !important;
+            font-size: 18px !important;
+            padding: 10px !important;
+        }
+        @apply 2xl:text-[2.0vw] p-[2px] ml-3 hover:bg-gray-200 desktop:w-[200px] m-auto desktop:text-[20px];
+    }
+
+    .disabilitato {
+        @apply bg-gray-200;
+        @apply text-gray-500;
+        @apply cursor-not-allowed;
+    }
+
+    .abilitato {
+        @apply bg-blue-900;
+        @apply text-white;
+        @apply cursor-pointer;
+}
