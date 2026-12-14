@@ -3,11 +3,11 @@ import TestApp from '@/views/HomeTest.vue'
 import WordApp from '@/views/HomeWord.vue'
 import ParlinoApp from '@/views/HomeParlino.vue'
 import TemaNataleApp from '@/views/HomeTemaNatale.vue'
-import { LinkVetrina } from '@/router/vetrina.routers'
-import { LinkTest } from '@/router/test.routes'
-import { LinkWord } from '@/router/word.routes'
-import { LinkTemaNatale } from '@/router/TemaNatale'
-import { LinkParlino } from '@/router/parlino'
+import { LinkVetrina } from '@/router/vetrina.router'
+import { LinkTest } from '@/router/test.router'
+import { LinkWord } from '@/router/word.router'
+import { LinkTemaNatale } from '@/router/TemaNatale.router'
+import { LinkParlino } from '@/router/parlino.router'
 
 const getDomainArea = () => {
   const hostname = window.location.hostname

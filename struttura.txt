@@ -2,22 +2,16 @@
 ├── e2e
 │   ├── tsconfig.json
 │   └── vue.spec.ts
-├── .editorconfig
 ├── env.d.ts
 ├── eslint.config.ts
-├── .gitattributes
-├── .gitignore
 ├── index.html
-├── .oxlintrc.json
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts
-├── .prettierrc.json
 ├── public
 │   └── favicon.ico
 ├── README.md
 ├── src
-│   ├── AppTest.vue
 │   ├── appunti.txt
 │   ├── App.vue
 │   ├── assets
@@ -57,6 +51,7 @@
 │   │       ├── Textarea.vue
 │   │       └── Toggle.vue
 │   ├── config
+│   │   ├── App.ts
 │   │   └── domini.ts
 │   ├── Firebase
 │   │   ├── conn
@@ -69,12 +64,40 @@
 │   ├── Parlino
 │   │   ├── assets
 │   │   │   ├── config
+│   │   │   │   └── HomeParlino.ts
 │   │   │   └── styles
-│   │   └── Parlino.vue
+│   │   │       └── HomeParlino.css
+│   │   └── views
+│   │       ├── funzioniavanzate
+│   │       │   ├── assets
+│   │       │   │   └── styles
+│   │       │   │       └── Funzioniavanzate.css
+│   │       │   └── FunzioniAvanzate.vue
+│   │       ├── ideatore
+│   │       │   ├── assets
+│   │       │   │   └── styles
+│   │       │   │       └── Ideatore.css
+│   │       │   └── Ideatore.vue
+│   │       ├── prodotto
+│   │       │   ├── immagini
+│   │       │   │   ├── logoroby.png
+│   │       │   │   └── parlino.png
+│   │       │   ├── Prodotto.vue
+│   │       │   └── styles
+│   │       │       └── Prodotto.css
+│   │       └── sondaggio
+│   │           ├── assets
+│   │           │   └── styles
+│   │           │       └── sondagio.css
+│   │           ├── immagini
+│   │           │   ├── cassa.png
+│   │           │   ├── cellulare.png
+│   │           │   └── struttura.png
+│   │           └── Sondaggio.vue
 │   ├── router
 │   │   ├── index.ts
 │   │   ├── parlino.ts
-│   │   ├── TemNatale.ts
+│   │   ├── TemaNatale.ts
 │   │   ├── test.routes.ts
 │   │   ├── vetrina.routers.ts
 │   │   └── word.routes.ts
@@ -82,10 +105,22 @@
 │   ├── TemaNatale
 │   │   ├── assets
 │   │   │   ├── config
+│   │   │   │   ├── HomeTemaNatale.ts
+│   │   │   │   └── TemaNatale.ts
 │   │   │   └── styles
+│   │   │       └── TemaNatale.css
 │   │   └── views
+│   │       ├── immagini
+│   │       │   ├── Roberto.jpg
+│   │       │   └── Silvia.jpg
 │   │       └── TemaNatale.vue
 │   ├── Test
+│   │   ├── config
+│   │   │   ├── HomeTest.ts
+│   │   │   └── Tabella1.ts
+│   │   ├── styles
+│   │   │   ├── HomeTest.css
+│   │   │   └── Tabella.css
 │   │   └── views
 │   │       └── Tabella.vue
 │   ├── __tests__
@@ -93,7 +128,7 @@
 │   ├── Vetrina
 │   │   ├── assets
 │   │   │   ├── config
-│   │   │   │   ├── App.ts
+│   │   │   │   ├── AppVetrina.ts
 │   │   │   │   ├── BottoneMenu.ts
 │   │   │   │   ├── CalendarioFilosofico.ts
 │   │   │   │   ├── ChiSono.ts
@@ -255,13 +290,13 @@
 │   │   ├── 404.vue
 │   │   ├── HomeAdmin.vue
 │   │   ├── HomeParlino.vue
+│   │   ├── HomeTemaNatale.vue
 │   │   ├── HomeTest.vue
-│   │   └── Home.vue
+│   │   └── HomeWord.vue
 │   └── Word
-│       ├── AppWord.vue
 │       ├── assets
 │       │   ├── config
-│       │   │   ├── App.ts
+│       │   │   ├── HomeWord.ts
 │       │   │   └── Word.ts
 │       │   └── styles
 │       │       └── Word.css
@@ -273,8 +308,6 @@
 ├── tsconfig.node.json
 ├── tsconfig.vitest.json
 ├── vite.config.ts
-├── vitest.config.ts
-└── .vscode
-    └── extensions.json
+└── vitest.config.ts
 
-79 directories, 199 files
+95 directories, 216 files
